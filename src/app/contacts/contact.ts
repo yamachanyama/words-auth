@@ -1,4 +1,4 @@
-export class Contact {
+export interface Contact {
   _id?: string;
   word: string;
   meaning: string;
