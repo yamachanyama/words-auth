@@ -15,6 +15,8 @@ npm ci
 npm run build
 ```
 
+Bootstrap 5 CSS is installed and loaded through npm. `@ng-bootstrap/ng-bootstrap` provides Angular components, not Bootstrap's CSS.
+
 ## Commands
 
 - `npm start` starts the server.
