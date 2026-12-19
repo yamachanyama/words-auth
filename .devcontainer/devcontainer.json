@@ -1,0 +1,5 @@
+{
+  "name": "words-auth (Node 14)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:14",
+  "postCreateCommand": "nvm install 14.18.1 && nvm alias default 14.18.1"
+}
