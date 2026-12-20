@@ -6,7 +6,6 @@ import { Contact } from './contact';
 })
 export class ValueSharedService {
 
-  constructor() { }
-  contacts: Contact[];
-  pageSize: number;
+  contacts: Contact[] = [];
+  pageSize = 0;
 }

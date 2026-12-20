@@ -1,8 +1,7 @@
-import { Component, OnInit, AfterViewInit, ChangeDetectorRef} from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { Contact } from '../contact';
 import { ContactService } from '../contact.service';
-import { ActivatedRoute,Router, NavigationEnd } from '@angular/router';
-import { Observable,Observer,fromEvent,from } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { Location } from '@angular/common';
 import { ValueSharedService } from '../value-shared.service';
@@ -10,24 +9,26 @@ import { ValueSharedService } from '../value-shared.service';
 import * as constant from '../constant';
 
 @Component({
-  selector: 'contact-list',
-  templateUrl: './contact-list.component.html',
-  styleUrls: ['./contact-list.component.css']
+    selector: 'app-contact-list',
+    templateUrl: './contact-list.component.html',
+    styleUrls: ['./contact-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 
 export class ContactListComponent implements OnInit {
-  contacts: Contact[];
+  contacts: Contact[] = [];
 //  contacts1: Contact1[];
-  keyword: string;
-  count: number; //collectionsize
-  ok_ng="NG";
+  keyword = '';
+  count = 0; //collectionsize
+  ok_ng = 'NG';
 
   page = constant.PAGE;
   pageSize = constant.PAGESIZE;
   maxSize = constant.MAXSIZE;
 
   /* selectedContact: Contact */  
-  check: boolean | any[] =[this.pageSize];
+  check: boolean[] = [];
 
   //追加 https://qiita.com/ParisMichael/items/6a1bed373f0bf4ce755d
   //navigationSubscription;
@@ -66,7 +67,7 @@ export class ContactListComponent implements OnInit {
   get_param(){
     this.route.queryParams.subscribe(params =>{
       if (params[ 'page' ]){
-        this.page = params[ 'page' ];
+        this.page = Number(params['page']);
       }
       if (params[ 'ok_ng' ]){
         this.ok_ng = params[ 'ok_ng' ];
@@ -84,16 +85,13 @@ export class ContactListComponent implements OnInit {
       // 読み込んだリストデータを、一旦valueSharedServiceに保管し、detailボタンが押されたらこのデータを参照するようにする。
       this.valueSharedService.contacts = this.contacts;
       this.valueSharedService.pageSize = this.contacts.length;
+      this.check = Array(this.contacts.length).fill(false);
     });
 
     this.contactService
     .getContacts_count(this.ok_ng)
     .then((Count: number) => this.count = Count);
     
-    // checkビットをクリア＝false　にセットする
-    for (let i =0; i < this.valueSharedService.pageSize; i++){
-      this.check[i] = false;
-    }
   }
 
   // OK Listのボタンが押された時に、これを実行する
