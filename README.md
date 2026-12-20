@@ -5,7 +5,7 @@ This is ver 3.0 of this program.
 
 ## Requirements
 
-- Node.js 26.15.1 LTS or later
+- Node.js version pinned in `.nvmrc` (currently 26.15.1)
 - npm 11.21.3 or later
 
 ## Setup
