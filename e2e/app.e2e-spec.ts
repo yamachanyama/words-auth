@@ -1,14 +1,6 @@
-import { MeanContactlistAngular2Page } from './app.po';
+import { expect, test } from '@playwright/test';
 
-describe('mean-contactlist-angular2 App', () => {
-  let page: MeanContactlistAngular2Page;
-
-  beforeEach(() => {
-    page = new MeanContactlistAngular2Page();
-  });
-
-  it('should display message saying app works', () => {
-    page.navigateTo();
-    expect(page.getParagraphText()).toEqual('app works!');
-  });
+test('displays the app title', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText('Words', { exact: true })).toBeVisible();
 });

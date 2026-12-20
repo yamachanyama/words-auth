@@ -1,4 +1,4 @@
-import { Component, OnInit, NgZone } from '@angular/core';
+import { Component, OnInit, NgZone, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 
 //(Before 8.0.0) import * as firebase from 'firebase/app'
@@ -6,16 +6,18 @@ import { AngularFireAuth } from '@angular/fire/compat/auth';
 import firebase from "firebase/compat/app";
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AppComponent implements OnInit {
   constructor(private router:Router, 
     public afAuth: AngularFireAuth, 
     private ngZone: NgZone) {}
   
-  DisplayName: string;
+  DisplayName: string | null = null;
 
 //async ngOnInit() {
   ngOnInit() {
@@ -36,7 +38,7 @@ export class AppComponent implements OnInit {
       console.log("onAuthStateChanged");
       this.ngZone.run(() => {
         this.router.navigate(['']);
-        this.DisplayName = usr.displayName;
+        this.DisplayName = usr?.displayName ?? null;
         console.log("ngZone");
         console.log(this.DisplayName);
       });
@@ -44,7 +46,7 @@ export class AppComponent implements OnInit {
   }
 
   login(){
-    let provider = new firebase.auth.GoogleAuthProvider();
+    const provider = new firebase.auth.GoogleAuthProvider();
     /*
     this.afAuth.auth.signInWithRedirect(provider);
     */

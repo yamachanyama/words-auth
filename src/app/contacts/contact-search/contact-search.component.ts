@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Contact } from '../contact';
 import { ContactService } from '../contact.service';
 import { ActivatedRoute } from '@angular/router';
@@ -9,13 +9,15 @@ import { ValueSharedService } from '../value-shared.service';
 import * as constant from '../constant';
 
 @Component({
-  selector: 'app-contact-search',
-  templateUrl: './contact-search.component.html',
-  styleUrls: ['./contact-search.component.css']
+    selector: 'app-contact-search',
+    templateUrl: './contact-search.component.html',
+    styleUrls: ['./contact-search.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ContactSearchComponent implements OnInit {
-  contacts: Contact[];
-  keyword: string;
+  contacts: Contact[] = [];
+  keyword = '';
 
 /*
   selectedContact: Contact
@@ -31,7 +33,7 @@ maxSize = constant.MAXSIZE;
     private valueSharedService: ValueSharedService
     ) {
       this.route.queryParams.subscribe(params =>{
-        this.keyword = params[ 'keyword' ];
+        this.keyword = params['keyword'] ?? '';
       });
     }
 

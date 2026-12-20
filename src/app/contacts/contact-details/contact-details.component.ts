@@ -1,4 +1,4 @@
-import { Component, Input, ElementRef, ViewEncapsulation, ViewChild} from '@angular/core';
+import { Component, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { Contact } from '../contact';
 import { ContactService } from '../contact.service';
 
@@ -6,24 +6,17 @@ import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { ValueSharedService } from '../value-shared.service';
 
-// import Swiper core and required modules
-import SwiperCore, { Pagination, Navigation } from "swiper";
-import { SwiperComponent } from "swiper/angular";
-
-
-// install Swiper modules
-SwiperCore.use([Pagination, Navigation]);
-
-
 @Component({
-  selector: 'contact-details',
-  templateUrl: './contact-details.component.html',
-  styleUrls: [
-    './contact-details.component.scss'
-  ],
-  encapsulation: ViewEncapsulation.None,
+    selector: 'app-contact-details',
+    templateUrl: './contact-details.component.html',
+    styleUrls: [
+        './contact-details.component.scss'
+    ],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
-export class ContactDetailsComponent {
+export class ContactDetailsComponent implements OnInit {
   constructor (
     private contactService: ContactService,
     private route: ActivatedRoute,
@@ -31,12 +24,12 @@ export class ContactDetailsComponent {
     private valueSharedService: ValueSharedService
     ) {}
 
-  contacts: Contact[];
-  contact: Contact;
-  deletedID: String;
+  contacts: Contact[] = [];
+  contact: Contact | null = null;
+  deletedID: string | null = null;
   NgSel = ['OK','NG'];
-  pageSize: number;
-  startpage: number;
+  pageSize = 0;
+  startpage = 0;
 
   ngOnInit(): void {
     this.getContact();
@@ -83,20 +76,29 @@ export class ContactDetailsComponent {
   }
 
   createContact(): void {
+    if (!this.contact) {
+      return;
+    }
     this.contactService.createContact(this.contact)
     .then(contact => this.contact = contact);
     this.goBack();
   }
 
   updateContact(): void {
+    if (!this.contact) {
+      return;
+    }
     this.contactService.updateContact(this.contact)
     .then(contact => this.contact = contact);
     this.goBack();
   }
 
   deleteContact(): void {
-    this.contactService.deleteContact(this.contact._id.toString())
-    .then((deletedContactID: String) => this.deletedID = deletedContactID);
+    if (!this.contact?._id) {
+      return;
+    }
+    this.contactService.deleteContact(this.contact._id)
+    .then((deletedContactID: string) => this.deletedID = deletedContactID);
     this.goBack();
   }
 
@@ -120,8 +122,8 @@ export class ContactDetailsComponent {
       this.updateHandler(updatedContact);
     });
   }
-  deleteContact(contactId: String): void {
-    this.contactService.deleteContact(contactId).then((deletedContactId: String) => {
+  deleteContact(contactId: string): void {
+    this.contactService.deleteContact(contactId).then((deletedContactId: string) => {
       this.deleteHandler(deletedContactId);
     });
   }
